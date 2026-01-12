@@ -1,0 +1,41 @@
+FLIPSIDE MCP QUERY - QUICK REFERENCE
+=====================================
+
+ACCOUNT: f471d0b0f90593d85125f38aaf5458748d6f23fd5b437b844d293d8e87557070
+CONTRACT: intents.near
+TABLE: near.core.fact_transactions
+
+QUERY 1: Deposits TO Account
+----------------------------
+WHERE receiver_id = 'f471d0b0f90593d85125f38aaf5458748d6f23fd5b437b844d293d8e87557070'
+  AND (action_kind = 'TRANSFER' OR action_method IN ('ft_transfer', 'ft_transfer_call'))
+
+QUERY 2: Intent Executions FROM Account
+----------------------------------------
+WHERE signer_id = 'f471d0b0f90593d85125f38aaf5458748d6f23fd5b437b844d293d8e87557070'
+  AND receiver_id = 'intents.near'
+  AND action_method = 'execute_intents'
+
+KEY FIELDS:
+- tx_hash
+- block_timestamp
+- signer_id (from_address)
+- receiver_id (to_address)
+- action_kind
+- action_method
+- action_args (JSON - parse with JSON_EXTRACT_SCALAR)
+
+TOKEN CONTRACTS:
+- btc.omft.near → BTC
+- usdc.omft.near → USDC
+- usdt.omft.near → USDT
+- eth.omft.near → ETH
+
+AMOUNT CONVERSIONS:
+- NEAR: / 1e24
+- BTC: / 1e8
+- USDC/USDT: / 1e6
+- ETH: / 1e18
+
+CSV COLUMNS:
+tx_hash,platform,timestamp,from_asset,to_asset,from_amount,to_amount,from_amount_usd,to_amount_usd,from_address,to_address,user_address,fee_usd,status

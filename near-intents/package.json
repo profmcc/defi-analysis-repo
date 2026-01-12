@@ -9,7 +9,10 @@
     "transfer": "node scripts/transfer.js",
     "withdraw": "node scripts/withdraw.js",
     "swap": "node scripts/swap.js",
-    "generate-swap": "node scripts/generate-swap-intent.js"
+    "generate-swap": "node scripts/generate-swap-intent.js",
+    "identify-shapeshift": "node scripts/identify-shapeshift-transactions.js",
+    "query-intents": "node scripts/query-intents-events.js",
+    "match-intents": "node scripts/match-deposits-with-intents.js"
   },
   "dependencies": {
     "@defuse-protocol/intents-sdk": "^0.43.3",
