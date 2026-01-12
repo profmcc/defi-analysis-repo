@@ -29,6 +29,7 @@ NOTEBOOKS = [
     "notebooks/combined_swappers_combiner.ipynb",  # combines + standardizes + exports master CSV
     "notebooks/combined_swappers_analysis.ipynb",  # analysis/visualizations based on master CSV
     "notebooks/trends_dashboard.ipynb",  # trends dashboard - recent vs prior months comparison
+    "notebooks/near_intents_impact_analysis.ipynb",  # NEAR Intents impact and cannibalization analysis
 ]
 
 def run_notebook(notebook_path: Path) -> bool:
