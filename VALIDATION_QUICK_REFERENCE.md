@@ -197,3 +197,11 @@ else:
 - **`VALIDATION_FRAMEWORK.md`**: Comprehensive validation documentation
 - **`validation_helpers.py`**: Reusable validation functions
 - **`VALIDATION_QUICK_REFERENCE.md`**: This file (quick reference)
+
+
+
+
+
+
+
+

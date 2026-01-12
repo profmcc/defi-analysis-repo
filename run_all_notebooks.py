@@ -6,7 +6,8 @@ This script executes:
 1. butterswap_data_analyzer.ipynb
 2. chainflip_volume_analyzer.ipynb
 3. thorchain_data_combiner.ipynb
-4. combined_swappers_analyzer.ipynb (runs last, combines all swapper data)
+4. combined_swappers_combiner.ipynb (combines + standardizes + exports master CSV)
+5. combined_swappers_analysis.ipynb (analysis/visualizations based on master CSV)
 
 Note: master_twap_threshold_analysis.ipynb is a separate analysis and not included here.
 
@@ -19,12 +20,15 @@ import sys
 from pathlib import Path
 import time
 
-# Notebook execution order - 3 swappers first, then combined analyzer
+# Notebook execution order - 3 swappers first, then combined (combiner → analysis → trends)
 NOTEBOOKS = [
     "notebooks/butterswap_data_analyzer.ipynb",
     "notebooks/chainflip_volume_analyzer.ipynb",
     "notebooks/thorchain_data_combiner.ipynb",
-    "notebooks/combined_swappers_analyzer.ipynb",  # Runs last, combines all swapper data
+    # Split from combined_swappers_analyzer.ipynb:
+    "notebooks/combined_swappers_combiner.ipynb",  # combines + standardizes + exports master CSV
+    "notebooks/combined_swappers_analysis.ipynb",  # analysis/visualizations based on master CSV
+    "notebooks/trends_dashboard.ipynb",  # trends dashboard - recent vs prior months comparison
 ]
 
 def run_notebook(notebook_path: Path) -> bool:
@@ -122,9 +126,9 @@ def main():
     os.chdir(repo_root)
     
     try:
-        # Check that notebooks exist (combined analyzer is optional)
+        # Check that notebooks exist (final notebook is optional)
         missing_notebooks = []
-        required_notebooks = NOTEBOOKS[:-1]  # All except the last one (combined analyzer)
+        required_notebooks = NOTEBOOKS[:-1]  # All except the last one (analysis)
         optional_notebooks = [NOTEBOOKS[-1]] if len(NOTEBOOKS) > 0 else []
         
         for notebook in required_notebooks:
@@ -143,7 +147,7 @@ def main():
             notebook_path = repo_root / notebook
             if not notebook_path.exists():
                 print(f"\n⚠ Optional notebook not found: {notebook_path.name}")
-                print(f"  Skipping combined analyzer (create it to combine all swapper data)")
+                print("  Skipping final analysis notebook")
                 # Remove from list
                 NOTEBOOKS.remove(notebook)
         
@@ -201,3 +205,11 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+
+
+
+
+
+

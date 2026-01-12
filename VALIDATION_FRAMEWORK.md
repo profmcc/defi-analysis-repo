@@ -674,3 +674,11 @@ Before trusting any calculated values, verify:
 ---
 
 This validation framework should be applied consistently across all notebooks to ensure data quality and catch errors early.
+
+
+
+
+
+
+
+
