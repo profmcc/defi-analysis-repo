@@ -590,3 +590,11 @@ fee_issues = validate_fee_percentage(df, 'fee_usd', 'from_amount_usd')
 print_validation_results({'fees': fee_issues})
 '''
     print(example_code)
+
+
+
+
+
+
+
+
