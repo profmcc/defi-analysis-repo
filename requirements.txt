@@ -44,3 +44,4 @@ ipywidgets>=8.0.0  # For interactive widgets in notebooks
 
 
 
+flipside>=2.0.0
